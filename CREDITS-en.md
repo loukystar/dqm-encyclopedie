@@ -22,3 +22,8 @@ The proposed French names for Doomsayer and Storm Brewer are unofficial translat
 
 
 Acquisition audit: all 526 rows of Dragon Quest-Fan’s table (Eldrick, contributions by Enignmeman and Soru) were compared with MetalKid data. Eggs from Monster.EggTypeId and MonsterEggType are combined. Fan-site entries absent from MetalKid are marked unconfirmed; a blank entry is not treated as an exclusion. Recipe, location, season and rank disagreements appear on the affected monster pages. Egg guide: https://www.dragonquest-fan.com/forum/index.php?subjectID=14987 . Past distributions do not guarantee current availability on every platform.
+
+
+## DQM3 portraits — 6 December 2026
+The 526 portraits use MetalKid/Databases, DragonQuestMonsters3/images, original sprite sheet and CSS coordinates. MonsterId mappings were checked against catalogue numbers. Existing data, recipes and translations remain unchanged. Artwork and characters: © ARMOR PROJECT/BIRD STUDIO/SQUARE ENIX and their respective rights holders. The database MIT licence does not transfer third-party artwork rights.
+Source: https://github.com/MetalKid/Databases/tree/main/DragonQuestMonsters3/images

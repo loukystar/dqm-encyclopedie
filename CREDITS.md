@@ -29,3 +29,8 @@ Les noms « Prophète de malheur » (Doomsayer) et « Faiseur d’orages » (Sto
 
 
 Contrôle des méthodes d’obtention : comparaison des 526 lignes du tableau Dragon Quest-Fan (Eldrick, contributions Enignmeman et Soru) avec les données MetalKid. Les œufs contenus dans le champ Monster.EggTypeId et dans la table MonsterEggType sont réunis. Les mentions du fan site absentes de MetalKid sont signalées comme à confirmer ; une case vide ne vaut pas exclusion. Les désaccords sur les recettes, lieux, saisons et rangs sont affichés sur les fiches concernées. Guide des œufs : https://www.dragonquest-fan.com/forum/index.php?subjectID=14987 . Les anciennes distributions ne garantissent pas la disponibilité actuelle sur chaque plateforme.
+
+
+## Portraits DQM3 — 6 décembre 2026
+Les 526 portraits proviennent de la planche d’images et des coordonnées CSS du dépôt MetalKid/Databases, dossier DragonQuestMonsters3/images. Correspondances établies par MonsterId et vérifiées par numéro de bestiaire. Les données, recettes et traductions du site n’ont pas été remplacées. Illustrations et personnages : © ARMOR PROJECT/BIRD STUDIO/SQUARE ENIX et ayants droit respectifs. La licence MIT de la base ne constitue pas une cession des droits des tiers sur ces illustrations.
+Source : https://github.com/MetalKid/Databases/tree/main/DragonQuestMonsters3/images
