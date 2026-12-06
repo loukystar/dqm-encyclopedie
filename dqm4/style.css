@@ -4,3 +4,5 @@
 .location-condition{margin:5px 0;color:#d4ede0}.location .uncertain{color:#e0c789;margin-top:6px}.location small{margin-top:3px}.additional-methods{margin-top:16px}.additional-methods h4{margin-bottom:8px}.source-links{margin-top:14px}
 
 .language-picker{display:flex;align-items:center;justify-content:flex-end;gap:.6rem;margin-top:1rem}.language-picker select{width:auto;min-width:110px;padding:.5rem}.location small{overflow-wrap:anywhere}
+
+.seo-intro{max-width:1450px;margin:1rem auto;padding:0 1.25rem;color:var(--muted);font-size:.9rem}

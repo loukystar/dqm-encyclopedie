@@ -3,6 +3,7 @@ let language='fr',frData,sourceDb;
 try {language=localStorage.getItem('louky_dqm4_language')||'fr'}catch{}
 if(!['fr','en'].includes(language))language='fr';
 const uiFR={
+'Louky DQM — An unofficial interactive encyclopedia for Dragon Quest Monsters: The Withered World. 580 monsters, 318 talents and 227 skills. Available in French and English.':'Louky DQM — Encyclopédie interactive non officielle de Dragon Quest Monsters : Le royaume de Boisflétri. 580 monstres, 318 talents et 227 compétences. Disponible en français et en anglais.',
 'Choose your game':'Choisir un jeu','DQM3 · The Dark Prince':'DQM3 · Le Prince des ombres','DQM4 · The Withered World':'DQM4 · Le royaume de Boisflétri',
 'LOUKY’S MONSTER ENCYCLOPEDIA':'L’ENCYCLOPÉDIE DES MONSTRES DE LOUKY','The Withered World':'Le royaume de Boisflétri','Find your next monster. Follow its family tree. Build your collection.':'Trouvez votre prochain monstre. Explorez son arbre de synthèse. Complétez votre collection.',
 'Loading the encyclopedia…':'Chargement de l’encyclopédie…','Catalogue':'Catalogue','Monsters':'Monstres','Talents':'Talents','Skills':'Compétences','Search the encyclopedia':'Rechercher dans l’encyclopédie','Name or monster number…':'Nom français, anglais ou numéro…','Search talents…':'Rechercher un talent…','Search skills…':'Rechercher une compétence…','Rank':'Rang','Family':'Famille','All ranks':'Tous les rangs','All families':'Toutes les familles','Show my collection only':'Afficher uniquement ma collection','Reset filters':'Réinitialiser les filtres',
@@ -38,7 +39,7 @@ function uiText(value){if(language!=='fr')return value;const trimmed=value.trim(
  const pieces=v.split(/( · | \/ | — |: )/);if(pieces.length>1)return pieces.map(p=>/^( · | \/ | — |: )$/.test(p)?p:uiText(p)).join('');
  return value;
 }
-function localizeUI(){document.documentElement.lang=language;document.title=language==='fr'?'DQM4 — Encyclopédie du royaume de Boisflétri':'DQM4 — The Withered World Encyclopedia';
+function localizeUI(){document.documentElement.lang=language;document.title=language==='fr'?'DQM4 — Encyclopédie Le royaume de Boisflétri | Louky DQM':'DQM4 — The Withered World Encyclopedia | Louky DQM';
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;
  while(node=walker.nextNode()){if(['SCRIPT','STYLE','OPTION'].includes(node.parentElement?.tagName)||node.parentElement?.closest('[data-no-translate]'))continue;const previous=originalText.get(node);if(!previous||node.nodeValue!==previous.rendered)originalText.set(node,{original:node.nodeValue,rendered:node.nodeValue});const record=originalText.get(node),next=uiText(record.original);if(node.nodeValue!==next)node.nodeValue=next;record.rendered=next;}
  for(const el of document.querySelectorAll('[placeholder],[aria-label]')){let record=originalAttrs.get(el);if(!record){record={};originalAttrs.set(el,record)}for(const attr of ['placeholder','aria-label']){if(!el.hasAttribute(attr))continue;const value=el.getAttribute(attr);if(!record[attr]||value!==record[attr].rendered)record[attr]={original:value,rendered:value};const next=uiText(record[attr].original);if(value!==next)el.setAttribute(attr,next);record[attr].rendered=next;}}
