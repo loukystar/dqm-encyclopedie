@@ -33,7 +33,7 @@ function treeAcquisition(m){
  if(!zones.length)return '';
  const title=language==='fr'?'Zones de recrutement':'Scout locations';
  const sourceNote=language==='fr'?'Conditions et sources sur la fiche':'Conditions and sources on the monster page';
- return `<div class="tree-acquisition"><span class="tree-acquisition-title">${title}</span><ul>${zones.map(name=>`<li>${esc(name)}</li>`).join('')}</ul><button class="link-button" data-open="monster/${m.id}">${sourceNote}</button></div>`;
+ return `<details class="tree-acquisition"><summary class="tree-acquisition-title">${title} (${zones.length})</summary><ul>${zones.map(name=>`<li>${esc(name)}</li>`).join('')}</ul><button class="link-button" data-open="monster/${m.id}">${sourceNote}</button></details>`;
 }
 function treeNode(id,path,depth,ancestors){let m=allMonsters.get(id);if(!m)return '';let cycle=ancestors.has(id);let r=path==='root'?m.recipes[recipeIndex]:m.recipes[0];let canExpand=!!r&&!cycle&&depth<12;let isOpen=expanded.has(path)&&canExpand;const seen=new Set(ancestors);seen.add(id);return `<div class="lineage" data-path="${path}"><div data-preview="${id}" class="tree-node ${owned[id]?'is-owned':''}">${portrait(m)}<strong>${m.num?`<button class="open-monster" data-open="monster/${id}">${esc(m.name)}</button>`:esc(m.name)}</strong><small>${m.num?'#'+m.num+' · ':''}Rank ${esc(m.rank)}</small>${m.num?`<label class="node-own"><input type="checkbox" data-own="${id}" ${owned[id]?'checked':''}> Owned</label>`:'<small>One family member; respect the rank requirement.</small>'}${canExpand?`<button data-expand="${path}" aria-expanded="${isOpen}">${isOpen?'Hide parents':r.type==='four'?'Grandparents':'Parents'}</button>`:''}${r?.minPlus?`<small>Combined plus value ≥ ${r.minPlus}</small>`:''}${cycle?'<small>Repeated ancestor: expansion stopped.</small>':''}${treeAcquisition(m)}</div>${isOpen?`<div class="tree-parents">${r.parents.map((p,i)=>`<div class="tree-parent"><div class="tree-label">${r.type==='four'?'Grandparent':'Parent'} ${i+1}</div>${treeNode(p,path+'.'+i,depth+1,seen)}</div>`).join('')}</div>`:''}</div>`}
 function renderTree(){if(selected?.kind!=='monster')return;let stage=$('treeStage');if(!stage)return;stage.innerHTML=treeNode(selected.id,'root',0,new Set())+'<svg class="tree-links" id="treeLinks" aria-hidden="true"></svg>';stage.style.zoom=zoom;$('zoomValue').value=Math.round(zoom*100)+'%';scheduleDraw()}
@@ -80,3 +80,6 @@ document.addEventListener('pointerover',e=>{const node=e.target.closest('.tree-n
 document.addEventListener('pointerout',e=>{if(previewNode&&!previewNode.contains(e.relatedTarget))hideMonsterPreview()});
 document.addEventListener('focusin',e=>{const node=e.target.closest('.tree-node[data-preview]');if(node)showMonsterPreview(node);else hideMonsterPreview()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hideMonsterPreview()});window.addEventListener('resize',hideMonsterPreview);window.addEventListener('scroll',hideMonsterPreview,true);
+
+// Disclosure height changes require new connector coordinates.
+document.addEventListener('toggle',e=>{if(e.target.matches('details.tree-acquisition'))scheduleDraw()},true);
