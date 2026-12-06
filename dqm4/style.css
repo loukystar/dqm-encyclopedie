@@ -6,3 +6,5 @@
 .language-picker{display:flex;align-items:center;justify-content:flex-end;gap:.6rem;margin-top:1rem}.language-picker select{width:auto;min-width:110px;padding:.5rem}.location small{overflow-wrap:anywhere}
 
 .seo-intro{max-width:1450px;margin:1rem auto;padding:0 1.25rem;color:var(--muted);font-size:.9rem}
+
+.tree-acquisition{width:100%;margin-top:.65rem;padding-top:.65rem;border-top:1px solid var(--line);font-size:.875rem;overflow-wrap:anywhere}.tree-acquisition-title{display:block;color:var(--green);font-weight:600}.tree-acquisition ul{margin:.35rem 0;padding-left:1rem;text-align:left}.tree-acquisition small{display:block}.tree-acquisition .link-button{font-size:.8125rem;white-space:normal;margin-top:.35rem}
