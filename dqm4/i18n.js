@@ -3,6 +3,8 @@ let language='fr',frData,sourceDb;
 try {language=localStorage.getItem('louky_dqm4_language')||'fr'}catch{}
 if(!['fr','en'].includes(language))language='fr';
 const uiFR={
+'Page navigation':'Navigation dans la page','Selected entry':'Fiche sélectionnée','Expand tree view':'Agrandir l’arbre','Close expanded view':'Fermer la vue agrandie','Swipe horizontally to read the table.':'Faites défiler horizontalement pour lire le tableau.','Scroll inside the tree to explore its branches. Use the zoom buttons to adjust the view.':'Faites défiler l’arbre pour explorer ses branches. Utilisez les boutons de zoom pour ajuster la vue.',
+
 'Louky DQM — An unofficial interactive encyclopedia for Dragon Quest Monsters: The Withered World. 580 monsters, 318 talents and 227 skills. Available in French and English.':'Louky DQM — Encyclopédie interactive non officielle de Dragon Quest Monsters : Le royaume de Boisflétri. 580 monstres, 318 talents et 227 compétences. Disponible en français et en anglais.',
 'Choose your game':'Choisir un jeu','DQM3 · The Dark Prince':'DQM3 · Le Prince des ombres','DQM4 · The Withered World':'DQM4 · Le royaume de Boisflétri',
 'LOUKY’S MONSTER ENCYCLOPEDIA':'L’ENCYCLOPÉDIE DES MONSTRES DE LOUKY','The Withered World':'Le royaume de Boisflétri','Find your next monster. Follow its family tree. Build your collection.':'Trouvez votre prochain monstre. Explorez son arbre de synthèse. Complétez votre collection.',
